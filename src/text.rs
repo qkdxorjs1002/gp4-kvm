@@ -1,0 +1,82 @@
+use crate::capture::Status;
+
+pub const TITLE: &str = "Pocket 4 KVM";
+pub const PREVIEW: &str = "미리보기";
+pub const HDMI_PREVIEW: &str = "HDMI 미리보기";
+pub const VIDEO: &str = "영상 장치";
+pub const SELECT_DEVICE: &str = "영상 장치 선택";
+pub const NO_DEVICES: &str = "감지된 영상 장치가 없습니다.";
+pub const FORMATS: &str = "캡처 포맷";
+pub const AUTO: &str = "자동";
+pub const SEARCH: &str = "장치 다시 검색";
+pub const SETTINGS: &str = "설정";
+pub const CONNECTION: &str = "연결";
+pub const USB_INPUT: &str = "USB 입력";
+pub const DIAGNOSTICS: &str = "진단";
+pub const VIDEO_DIAGNOSTICS: &str = "영상 진단";
+pub const CONNECTION_HISTORY: &str = "연결 기록";
+pub const NO_CONNECTION_HISTORY: &str = "아직 연결 기록이 없습니다.";
+pub const COMMANDS: &str = "빠른 명령";
+pub const COMMAND_SHORTCUT: &str = "Ctrl+Shift+P";
+pub const SEARCH_COMMAND: &str = "명령 검색";
+pub const NO_COMMANDS: &str = "일치하는 명령이 없습니다.";
+pub const OPEN_DIAGNOSTICS: &str = "진단 열기";
+pub const MINIMIZE_WINDOW: &str = "창 최소화";
+pub const MAXIMIZE_WINDOW: &str = "창 최대화";
+pub const RESTORE_WINDOW: &str = "창 크기 복원";
+pub const CLOSE_WINDOW: &str = "창 닫기";
+pub const FULLSCREEN: &str = "전체화면";
+pub const EXIT_FULLSCREEN: &str = "전체화면 해제";
+pub const SHOW_CONTROLS: &str = "도구 표시";
+pub const STOP: &str = "영상 중지";
+pub const RETRY: &str = "다시 시도";
+pub const CLOSE: &str = "닫기";
+pub const CLOSE_PANEL: &str = "사이드바 닫기";
+pub const CLOSE_COMMANDS: &str = "빠른 명령 닫기";
+pub const VIEW_MODE: &str = "보기 모드";
+pub const FIT: &str = "화면 맞춤";
+pub const FIT_SHORT: &str = "맞춤";
+pub const PIXELS: &str = "1:1 픽셀";
+pub const ZOOM: &str = "확대";
+pub const INPUT_UNKNOWN: &str = "대상 입력 연결 확인 불가";
+pub const TARGET_KEYBOARD_CONNECTED: &str = "키보드 · 대상 기기 연결됨";
+pub const TARGET_KEYBOARD_DISCONNECTED: &str = "키보드 · 대상 기기 연결 해제";
+pub const TARGET_KEYBOARD_UNKNOWN: &str = "키보드 · 대상 연결 확인 불가";
+pub const TARGET_MOUSE_CONNECTED: &str = "마우스 · 대상 기기 연결됨";
+pub const TARGET_MOUSE_DISCONNECTED: &str = "마우스 · 대상 기기 연결 해제";
+pub const TARGET_MOUSE_UNKNOWN: &str = "마우스 · 대상 연결 확인 불가";
+pub const TARGET_INPUT_BASIS: &str = "Pocket 4의 로컬 장치 상태로 추정합니다.";
+pub const LAST_FRAME: &str = "마지막 수신 화면";
+pub const CHOOSE_DEVICE: &str = "KVM 모듈의 캡처 장치를 선택하세요.";
+pub const HDMI_WIRING: &str = "대상 장비의 HDMI OUT을 모듈의 HDMI IN에 연결하세요.";
+pub const USB_WIRING: &str = "대상에서 키보드와 터치패드를 쓰려면 모듈의 USB IN을 대상의 USB 포트에 데이터 케이블로 연결하세요.";
+pub const INPUT_HELP: &str = "앱 조작에는 Pocket 4 터치를 사용할 수 있습니다. 로컬 키보드가 필요하면 모듈의 USB 연결을 분리하세요.";
+pub const BUSY_HELP: &str = "GPD HDMI IN Tool 또는 OBS를 종료하고 다시 시도하세요.";
+pub const PRIVACY_HELP: &str = "Windows에서 데스크톱 앱의 카메라 접근 설정을 확인하세요.";
+pub const PRIVACY_SETTINGS: &str = "Windows 카메라 설정 열기";
+pub const COPY_DIAGNOSTICS: &str = "진단 복사";
+pub const HIGH_CONTRAST: &str = "고대비";
+pub const NATIVE_MODE: &str = "장치 네이티브 모드";
+pub const OUTPUT_MODE: &str = "협상된 출력 모드";
+pub const RECEIVED: &str = "수신";
+pub const SUBMITTED: &str = "렌더링";
+pub const DROPPED: &str = "덮어쓴 프레임";
+pub const CAPTURE_TIMESTAMP: &str = "캡처 타임스탬프";
+pub const PREVIEW_LATENCY: &str = "수신 → 렌더 명령 기록";
+pub const PREVIEW_ERROR: &str = "미리보기 오류";
+pub const CAPTURE_ERROR: &str = "최근 캡처 오류";
+
+pub fn status(status: Status) -> &'static str {
+    match status {
+        Status::Select => "장치 선택 대기 중",
+        Status::Missing => "캡처 장치를 찾을 수 없음",
+        Status::Opening => "캡처 장치 여는 중",
+        Status::Waiting => "영상 수신 대기 중",
+        Status::Live => "HDMI 수신 중",
+        Status::Reconnecting => "영상 다시 연결 중",
+        Status::Busy => "캡처 장치 사용 중",
+        Status::Denied => "Windows 카메라 접근 필요",
+        Status::Stopped => "영상 중지됨",
+        Status::Failed => "캡처 오류",
+    }
+}

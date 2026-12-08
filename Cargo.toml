@@ -1,0 +1,23 @@
+[package]
+name = "gp4-kvm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[target.'cfg(all(target_os = "windows", target_arch = "x86_64"))'.dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["accesskit", "default_fonts", "persistence", "wgpu"] }
+serde = { version = "1", features = ["derive"] }
+wgpu = { version = "24.0.5", default-features = false, features = ["dx12"] }
+windows-core = "0.62.2"
+windows = { version = "0.62.2", features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Media_KernelStreaming",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Power",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(all(target_os = "windows", target_arch = "x86_64"))'.dev-dependencies]
+pollster = "0.4"
