@@ -17,7 +17,7 @@
 
 ## 빠른 시작
 
-1. [GitHub 릴리스](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)에서 Windows x64 ZIP을 받아 압축을 푼 뒤 `gp4-kvm.exe`를 실행합니다.
+1. Windows x64 설치 파일을 실행하고 시작 메뉴에서 **Pocket 4 KVM**을 엽니다. 포터블로 사용하려면 ZIP을 풀고 `gp4-kvm.exe`를 실행합니다. [최신 릴리스](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)
 2. 대상 기기의 HDMI 출력을 모듈의 HDMI 입력에 연결합니다. Pocket 4 키보드와 터치패드를 대상에서 쓰려면 USB 데이터 케이블도 연결합니다.
 3. 왼쪽 **연결**에서 **HDMI Capture**를 선택합니다. 앱은 마지막으로 선택한 장치를 저장합니다.
 

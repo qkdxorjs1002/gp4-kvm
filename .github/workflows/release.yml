@@ -27,8 +27,15 @@ jobs:
           cargo test --locked --release
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --locked --release
-      - name: Package the tagged build
-        run: ./scripts/Package-Release.ps1 -Tag $env:GITHUB_REF_NAME
+      - name: Build the portable ZIP and installer
+        run: |
+          $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          $compilerPath = if ($compiler) { $compiler.Source } else { Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe' }
+          ./scripts/Package-Release.ps1 -Tag $env:GITHUB_REF_NAME -InstallerCompiler $compilerPath
+      - name: Verify installer and uninstaller
+        run: |
+          $installer = "./target/dist/gp4-kvm-$env:GITHUB_REF_NAME-windows-x64-setup.exe"
+          ./scripts/Test-Installer.ps1 -Installer $installer -Binary ./target/release/gp4-kvm.exe
       - name: Publish to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,4 +45,5 @@ jobs:
           $heading = [regex]::Escape($tag)
           $notes = [regex]::Match($changelog, "(?ms)^## $heading\r?\n(.*?)(?=^## |\z)")
           if (-not $notes.Success) { throw "No changelog section for $tag" }
-          $notes.Groups[1].Value.Trim() | gh release create $tag "./target/dist/gp4-kvm-$tag-windows-x64.zip" ./target/dist/SHA256SUMS.txt --verify-tag --title "Pocket 4 KVM $tag" --notes-file -
+          $assets = @("./target/dist/gp4-kvm-$tag-windows-x64-setup.exe", "./target/dist/gp4-kvm-$tag-windows-x64.zip", './target/dist/SHA256SUMS.txt')
+          $notes.Groups[1].Value.Trim() | gh release create $tag @assets --verify-tag --title "Pocket 4 KVM $tag" --notes-file -

@@ -2,7 +2,8 @@
 param(
     [string]$Binary,
     [string]$OutputDirectory,
-    [string]$Tag
+    [string]$Tag,
+    [string]$InstallerCompiler
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +40,8 @@ $out = [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUn
 $zipName = "gp4-kvm-$version-windows-x64.zip"
 $zip = Join-Path $out.FullName $zipName
 $pending = Join-Path $out.FullName ([guid]::NewGuid().ToString() + '.zip')
+$assets = @($zip)
+$installerStage = $null
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -AssemblyName System.IO.Compression
 
@@ -81,13 +84,39 @@ try {
     } finally {
         $archive.Dispose()
     }
+    if ($InstallerCompiler) {
+        $compiler = (Get-Item -LiteralPath $InstallerCompiler).FullName
+        $installerStage = [IO.Directory]::CreateDirectory((Join-Path $out.FullName ("setup-" + [guid]::NewGuid().ToString('N'))))
+        $payload = Join-Path $installerStage.FullName 'payload'
+        [IO.Compression.ZipFile]::ExtractToDirectory($pending, $payload)
+        $definition = Join-Path $PSScriptRoot 'Pocket4Kvm.iss'
+        $installerName = "gp4-kvm-$version-windows-x64-setup.exe"
+        & $compiler "/DAppVersion=$version" "/DPayloadDirectory=$payload" "/O$($installerStage.FullName)" $definition
+        if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup failed with exit code $LASTEXITCODE."
+        }
+        $installer = Join-Path $out.FullName $installerName
+        Move-Item -LiteralPath (Join-Path $installerStage.FullName $installerName) -Destination $installer -Force
+        $assets += $installer
+    }
     Move-Item -LiteralPath $pending -Destination $zip -Force
 } finally {
     if (Test-Path -LiteralPath $pending) {
         Remove-Item -LiteralPath $pending
     }
+    if ($installerStage) {
+        $stagingPath = (Resolve-Path -LiteralPath $installerStage.FullName).ProviderPath
+        if ((Split-Path -Parent $stagingPath) -ne (Resolve-Path -LiteralPath $out.FullName).ProviderPath) {
+            throw 'Installer staging is outside the release output directory.'
+        }
+        Remove-Item -LiteralPath $stagingPath -Recurse
+    }
 }
 
-$hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-Set-Content -LiteralPath (Join-Path $out.FullName 'SHA256SUMS.txt') -Value "$hash  $zipName" -Encoding Ascii
-Get-Item -LiteralPath $zip, (Join-Path $out.FullName 'SHA256SUMS.txt')
+$checksum = Join-Path $out.FullName 'SHA256SUMS.txt'
+$sums = foreach ($asset in $assets) {
+    $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+    "$hash  $(Split-Path -Leaf $asset)"
+}
+Set-Content -LiteralPath $checksum -Value $sums -Encoding Ascii
+Get-Item -LiteralPath ($assets + $checksum)

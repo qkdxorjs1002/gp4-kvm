@@ -4,9 +4,11 @@
 
 ## Download and connect
 
-1. On Windows 11 x64, download and extract the Windows ZIP. [Latest release](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)
+1. On Windows 11 x64, run the `-setup.exe` download to install for the current user. For portable use, extract the ZIP. [Latest release](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)
 2. Connect the target's HDMI output to the KVM module's HDMI input. For keyboard and touchpad routing, also connect a USB data cable between the target and the module's USB port.
-3. Launch `gp4-kvm.exe`. Open **연결** (Connection) and select **HDMI Capture**. The built-in webcam is filtered out.
+3. Open **Pocket 4 KVM** from the Start menu or run `gp4-kvm.exe` from the extracted ZIP. Open **연결** (Connection) and select **HDMI Capture**. The built-in webcam is filtered out.
+
+To remove the installed copy, open **Settings → Apps → Installed apps** and select **Pocket 4 KVM → Uninstall**.
 
 ## Use the preview
 
@@ -33,9 +35,11 @@ The keyboard and mouse indicators use the target device's perspective. A filled 
 
 ### 설치와 연결
 
-1. Windows 11 x64에서 배포 ZIP을 받아 압축을 풀고 `gp4-kvm.exe`를 실행합니다. [최신 릴리스](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)
+1. Windows 11 x64에서 `-setup.exe` 파일을 실행해 현재 사용자 계정에 설치합니다. 포터블로 사용하려면 ZIP을 풉니다. [최신 릴리스](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)
 2. 대상 기기의 HDMI OUT을 모듈의 HDMI IN에 연결합니다. 키보드와 터치패드를 대상에서 쓰려면 모듈의 USB 포트와 대상 기기를 데이터 케이블로 연결합니다.
-3. **연결** 탭에서 **HDMI Capture**를 선택합니다. 내장 웹캠은 목록에서 제외됩니다.
+3. 시작 메뉴에서 **Pocket 4 KVM**을 열거나 압축을 푼 곳에서 `gp4-kvm.exe`를 실행합니다. **연결** 탭에서 **HDMI Capture**를 선택합니다. 내장 웹캠은 목록에서 제외됩니다.
+
+앱을 제거하려면 **설정 → 앱 → 설치된 앱**에서 **Pocket 4 KVM → 제거**를 선택합니다.
 
 ### 화면 조작
 

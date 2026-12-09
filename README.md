@@ -17,7 +17,7 @@
 
 ## Quick start
 
-1. Download the Windows x64 ZIP from [GitHub Releases](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest), extract it, and open `gp4-kvm.exe`.
+1. Run the Windows x64 setup and open **Pocket 4 KVM** from the Start menu. For portable use, extract the ZIP and run `gp4-kvm.exe`. [Latest release](https://github.com/qkdxorjs1002/gp4-kvm/releases/latest)
 2. Connect the target's HDMI output to the module's HDMI input. Connect the USB data cable if you want to route the Pocket 4 keyboard and touchpad to the target.
 3. In **연결** (Connection), select **HDMI Capture**. The app saves the selected device.
 
